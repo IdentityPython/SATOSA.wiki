@@ -36,9 +36,9 @@ SATOSA can mediate the SSO-flows between SAML and OIDC, or other protocols depen
 SATOSA can interface FB, Google etc. as IDPs, making the available as IDP in discovery lists, 
 or as upstream IDP in the Cloud/SaaS proxy use case (see above).
 
-7. Policy enforcement (-> InAcademia)
+7. Policy enforcement (InAcademia)
 
-A proxy can be used to enforce certain policies without revealing user attributes to the relying party.
+A proxy can be used to enforce baseline policies across many SPs that sit behind the proxy. An example is InAcademia that does not reveal user attributes to the connect services/relying parties, except whether the user belongs to an academy.
 
 
 ## Mailing List
