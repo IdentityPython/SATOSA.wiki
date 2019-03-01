@@ -40,6 +40,10 @@ or as upstream IDP in the Cloud/SaaS proxy use case (see above).
 
 A proxy can be used to enforce baseline policies across many SPs that sit behind the proxy. An example is InAcademia that does not reveal user attributes to the connect services/relying parties, except whether the user belongs to an academy.
 
+8. Single point of trust
+
+The proxy can hide multiple SPs (or multiple IdPs). An IdP (or SP) by trusting one entity, is automatically connected to multiple SPs (or IdPs). Thus, the proxy acts for grouping federations together.
+
 
 ## Mailing List
 
