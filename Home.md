@@ -21,7 +21,7 @@ Like the application/Service Provider/Relying Party side, many SAML IDPs have li
 In particular the support for dynamically configuring SPs using Metadata (SAML Meta-Interoperability specification) is spotty or cumbersome. Another, ADFS-specific limitation is the lack of support for interactive flows between authentication and assertion, e.g. for profile completion or consent.
 SATOSA can be grouped with such an IDP to provide high interoperability in scalable federations and allows the addition of custom user flows.
 
-4. Make a crappy SP SAML library SAML compatible 
+4. Make a non-conformant SP SAML library SAML-compatible 
 
 Sometimes implementations are broken, incomplete or expect an IDP with certain restricted properties. 
 Use SATOSA to shield this behavior from the outside world, without having to switch to other integration options that might require more effort.
