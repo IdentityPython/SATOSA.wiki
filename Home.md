@@ -44,6 +44,11 @@ A proxy can be used to enforce baseline policies across many SPs that sit behind
 
 The proxy can hide multiple SPs (or multiple IdPs). An IdP (or SP) by trusting one entity, is automatically connected to multiple SPs (or IdPs). Thus, the proxy acts for grouping federations together.
 
+9. Virtual IdPs for Collaborations
+
+Extending the collaboration management use case, some collaborations want to expose an IdP interface to create a "vanity" IdP to represent their collaboration. The proxy can be used to implement multiple virtual IdPs that delegate authentication to campus and other organization IdPs that federate with the proxy backend, but that add project-specific attributes.
+
+
 
 ## Mailing List
 
