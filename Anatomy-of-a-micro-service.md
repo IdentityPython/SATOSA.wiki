@@ -85,19 +85,19 @@ data = {
     },
 
     # the requester of the authentication; this is typically the SP (or RP) entity-id
-    "requester": "https://sp01.devtest.eduteams.org/simplesaml/module.php/saml/sp/metadata.php/mms-sp",
+    "requester": "https://example.org/saml-sp/metadata.xml",
     "requester_name": [{"text": None, "lang": "en"}],
 
     # the subject identifier as expressed in different protocols, along with its type or format.
     # this will match `NameID` for SAML2 and `sub` for OIDC.
-    "subject_id": "618c5979972c1453644db8a072359de611a38e96",
+    "subject_id": "69e83a116ed953279999d4463541c2799795c816",
     "subject_type": "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent",
 
     # the attributes of the subject as expressed in different protocols.
     # this will be a representation of claims for OIDC,
     # or attribute statements of an assertion for SAML2.
     "attributes": {
-        "edupersontargetedid": ["5a4b01aa8f80985eb28594fe3f040a84d2918e40"],
+        "edupersontargetedid": ["04e8192d48a040f3ef495999958908f8aa10b4a5"],
         "displayname": ["Somename Somesurname"],
         "givenname": ["Somename"],
         "mail": ["someone@uma.es"],
@@ -106,9 +106,9 @@ data = {
         "epsa": ["alum@uma.es", "staff@uma.es"],
         "eppn": ["06100004X@uma.es"],
         "spuc": [
-            "urn:schac:personalUniqueCode:es:rediris:sir:mbid:{sha1}756987471ba1b7c11b2089001710218431d839q1",
+            "urn:schac:personalUniqueCode:es:rediris:sir:mbid:{sha1}0c938d124632017100980299997b1ab174789657",
             "urn:schac:personalUniqueCode:es:uma:CAU:id:822",
-            "urn:schac:personalUniqueCode:es:uma:ESC:code:a98b1a8c-0b8d-11e9-8545-000077349997",
+            "urn:schac:personalUniqueCode:es:uma:ESC:code:a98b1a8c-9215-11e9-8545-000077349997",
             "urn:schac:personalUniqueCode:es:uma:codUni:06100004X",
         ],
     },
