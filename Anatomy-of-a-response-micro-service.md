@@ -30,7 +30,6 @@ from satosa.micro_services.base import ResponseMicroService
 
 
 logger = logging.getLogger(__name__)
-component = __name__.split(".")[-1].upper()
 
 
 class NameOfMicroservice(ResponseMicroService):
@@ -43,31 +42,50 @@ class NameOfMicroservice(ResponseMicroService):
     module: python.path.to.the.class.NameOfMicroservice
     name: An example micro-service skeleton
     config:
-        option: value
+        capitalize_name: True
     ```
     """
 
     def __init__(self, config, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.option = self.config.get("option")
+        log_debug("initializing the micro-service")
+        self.capitalize_name = self.config.get("capitalize_name", False)
 
-    def process(self, context: satosa.context.Context, data: satosa.internal.InternalData):
+    def process(
+        self, context: satosa.context.Context, data: satosa.internal.InternalData
+    ):
+        log_debug("running the micro-service")
+
         # do things with data.attributes
-        # ...
+        if self.capitalize_name:
+            data.attributes["name"] = [
+                value.upper() for value in data.attributes.get("name", [])
+            ]
 
-        # log a message
-        message = "hello from a micro-service"
-        logger.info(
-            lu.LOG_FMT.format(
-                id=lu.get_session_id(context.state),
-                message="[{component}] {message}".format(
-                    component=component, message=message
-                ),
-            )
-        )
+            # log a message
+            message = "name has been capitilized"
+            log_info(context, message)
 
-        # return context and data
+        log_debug("end of micro-service")
+        # return updated context and data
         return super().process(context, data)
+
+
+# some logging helpers to avoid duplication
+
+
+def log_debug(context, msg):
+    _log(logging.DEBUG, context, msg)
+
+
+def log_info(context, msg):
+    _log(logging.INFO, context, msg)
+
+
+def _log(loglevel, context, msg):
+    session_id = lu.get_session_id(context.state)
+    line = lu.LOG_FMT.format(id=session_id, message=msg)
+    logger.log(loglevel, line)
 ```
 
 ### Example content of `data` param
