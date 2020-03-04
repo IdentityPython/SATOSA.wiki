@@ -48,13 +48,13 @@ class NameOfMicroservice(ResponseMicroService):
 
     def __init__(self, config, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        log_debug("initializing the micro-service")
         self.capitalize_name = self.config.get("capitalize_name", False)
+        log_debug("initialized the micro-service")
 
     def process(
         self, context: satosa.context.Context, data: satosa.internal.InternalData
     ):
-        log_debug("running the micro-service")
+        log_debug("running the micro-service", context)
 
         # do things with data.attributes
         if self.capitalize_name:
@@ -64,9 +64,9 @@ class NameOfMicroservice(ResponseMicroService):
 
             # log a message
             message = "name has been capitilized"
-            log_info(context, message)
+            log_info(message, context)
 
-        log_debug("end of micro-service")
+        log_debug("end of the micro-service", context)
         # return updated context and data
         return super().process(context, data)
 
@@ -74,16 +74,17 @@ class NameOfMicroservice(ResponseMicroService):
 # some logging helpers to avoid duplication
 
 
-def log_debug(context, msg):
-    _log(logging.DEBUG, context, msg)
+def log_debug(msg, context=None):
+    _log(logging.DEBUG, msg, context)
 
 
-def log_info(context, msg):
-    _log(logging.INFO, context, msg)
+def log_info(msg, context=None):
+    _log(logging.INFO, msg, context)
 
 
-def _log(loglevel, context, msg):
-    session_id = lu.get_session_id(context.state)
+def _log(loglevel, msg, context):
+    state = context.state if context else None
+    session_id = lu.get_session_id(state)
     line = lu.LOG_FMT.format(id=session_id, message=msg)
     logger.log(loglevel, line)
 ```
