@@ -92,6 +92,7 @@ def _log(loglevel, msg, context):
 ### Example content of `data` param
 
 ```python
+# type: satosa.internal.InternalData
 data = {
     # type: satosa.internal.AuthenticationInformation
     # This part holds the authentication information
@@ -131,6 +132,42 @@ data = {
             "urn:schac:personalUniqueCode:es:uma:codUni:06100004X",
         ],
     },
+
+    # this has been added by another micro-service; namely metainfo
+    # the role of that micro-service is to collect metadata information about entities
+    # and present it in a unified way.
+    # other micro-services can lookup the metadata of an entity using this structure.
+    "metadata": {
+        "https://www.rediris.es/sir/umaidp": {
+            "display_name": "University of Malaga",
+            "privacy_statement": None,
+            "contacts": [
+                {
+                    "contact_type": "technical",
+                    "given_name": "SIR helpdesk",
+                    "email_address": ["mailto:sir@rediris.es"],
+                },
+                {
+                    "contact_type": "other",
+                    "given_name": "RedIRIS SIRTFI-CSIRT Team",
+                    "email_address": ["mailto:sirtfi-csirt@rediris.es"],
+                },
+            ],
+            "entity_categories": [],
+            "supported_entity_categories": [
+                "http://refeds.org/category/research-and-scholarship"
+            ],
+            "assurance_certifications": ["https://refeds.org/sirtfi"],
+        },
+        "https://example.org/saml-sp/metadata.xml": {
+            "display_name": None,
+            "privacy_statement": None,
+            "contacts": [],
+            "entity_categories": [],
+            "supported_entity_categories": [],
+            "assurance_certifications": [],
+        },
+    }
 }
 ```
 
