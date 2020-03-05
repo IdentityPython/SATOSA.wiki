@@ -11,7 +11,7 @@ The micro-service (most of the time) will add/remove/change `data.attributes` an
 ### Configuration example
 
 ```yaml
-module: example.satosa.micro-services.NameOfMicroservice
+module: example.satosa.micro_services.NameOfMicroservice
 name: An example micro-service skeleton
 config:
   capitalize_name: True
@@ -48,7 +48,7 @@ class NameOfMicroservice(ResponseMicroService):
 
     def __init__(self, config, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.capitalize_name = self.config.get("capitalize_name", False)
+        self.capitalize_name = config.get("capitalize_name", False)
         log_debug("initialized the micro-service")
 
     def process(
