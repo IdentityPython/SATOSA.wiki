@@ -14,7 +14,7 @@ The micro-service (most of the time) will add/remove/change `data.attributes` an
 module: example.satosa.micro-services.NameOfMicroservice
 name: An example micro-service skeleton
 config:
-  option: "abcd"
+  capitalize_name: True
 ```
 
 ### Code example
