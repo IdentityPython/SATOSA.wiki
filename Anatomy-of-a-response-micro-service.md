@@ -11,7 +11,7 @@ The micro-service (most of the time) will add/remove/change `data.attributes` an
 ### Configuration example
 
 ```yaml
-module: example.satosa.micro_services.NameOfMicroservice
+module: example.satosa.micro_services.micro_service_module.NameOfMicroservice
 name: An example micro-service skeleton
 config:
   capitalize_name: True
