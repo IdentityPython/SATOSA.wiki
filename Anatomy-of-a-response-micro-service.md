@@ -181,6 +181,8 @@ context = {
     },
     "request": None,
     "request_authorization": "",
+
+    # type: satosa.state.State
     "state": {
         "ROUTER": "Saml2IDP",
         "SATOSA_BASE": {"requester": "..."},
@@ -196,6 +198,7 @@ context = {
         },
         "memorized_idp": "...",
     },
+
     "target_backend": "saml2sp",
     "target_frontend": None,
     "target_micro_service": None,
