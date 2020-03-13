@@ -28,8 +28,11 @@ import satosa
 import satosa.logging_util as lu
 from satosa.micro_services.base import ResponseMicroService
 
+from .helpers import ExtraLogger
 
-logger = logging.getLogger(__name__)
+
+# see the logging helper, below
+logger = ExtraLogger(logging.getLogger(__name__))
 
 
 class NameOfMicroservice(ResponseMicroService):
@@ -49,12 +52,14 @@ class NameOfMicroservice(ResponseMicroService):
     def __init__(self, config, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.capitalize_name = config.get("capitalize_name", False)
-        log_debug("initialized the micro-service")
+        logger.debug("initialized the micro-service")
 
-    def process(
-        self, context: satosa.context.Context, data: satosa.internal.InternalData
-    ):
-        log_debug("running the micro-service", context)
+    # context: satosa.context.Context
+    # data: satosa.internal.InternalData
+    def process(self, context, data):
+        logger.bind("session_id", context.state.session_id)
+
+        logger.debug("running the micro-service")
 
         # do things with data.attributes
         if self.capitalize_name:
@@ -63,30 +68,33 @@ class NameOfMicroservice(ResponseMicroService):
             ]
 
             # log a message
-            message = "name has been capitilized"
-            log_info(message, context)
+            logger.info("name has been capitilized")
 
-        log_debug("end of the micro-service", context)
+        logger.debug("end of the micro-service")
         # return updated context and data
         return super().process(context, data)
+```
+
+And a logging helper, separately, to avoid duplication in every micro-service. This may become part of core in the future.
+
+```python
+from logging import LoggerAdapter
 
 
-# some logging helpers to avoid duplication
+class ExtraLogger(LoggerAdapter):
+    def __init__(self, logger, extra={}):
+        super().__init__(logger, extra)
 
+    def bind(self, key, value):
+        self.extra[key] = value
 
-def log_debug(msg, context=None):
-    _log(logging.DEBUG, msg, context)
-
-
-def log_info(msg, context=None):
-    _log(logging.INFO, msg, context)
-
-
-def _log(loglevel, msg, context):
-    state = context.state if context else None
-    session_id = lu.get_session_id(state)
-    line = lu.LOG_FMT.format(id=session_id, message=msg)
-    logger.log(loglevel, line)
+    def process(self, msg, kwargs):
+        extra = " ".join(
+            "[{key}: {value}]".format(key=key, value=value)
+            for key, value in self.extra.items()
+        )
+        logline = "{extra} {msg}".format(extra=extra, msg=msg).lstrip()
+        return logline, kwargs
 ```
 
 ### Example content of `data` param
