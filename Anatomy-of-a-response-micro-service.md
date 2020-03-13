@@ -11,7 +11,7 @@ The micro-service (most of the time) will add/remove/change `data.attributes` an
 ### Configuration example
 
 ```yaml
-module: example.satosa.micro_services.micro_service_module.NameOfMicroservice
+module: python.path.example.module_name.NameOfMicroservice
 name: An example micro-service skeleton
 config:
   capitalize_name: True
@@ -42,7 +42,7 @@ class NameOfMicroservice(ResponseMicroService):
     Example configuration:
 
     ```yaml
-    module: python.path.to.the.class.NameOfMicroservice
+    module: python.path.example.module_name.NameOfMicroservice
     name: An example micro-service skeleton
     config:
         capitalize_name: True
@@ -95,6 +95,67 @@ class ExtraLogger(LoggerAdapter):
         )
         logline = "{extra} {msg}".format(extra=extra, msg=msg).lstrip()
         return logline, kwargs
+```
+
+### Test example
+
+```python
+from unittest import TestCase
+
+from satosa.context import Context
+from satosa.state import State
+from satosa.internal import AuthenticationInformation
+from satosa.internal import InternalData
+
+from python.path.example.module_name import NameOfMicroservice
+
+
+class NameOfMicroserviceTests(TestCase):
+    def setUp(self):
+        config = {
+            "capitalize_name": True
+        }
+
+        plugin = NameOfMicroservice(config, "name", "url")
+        plugin.next = lambda context, data: (context, data)
+
+        context = Context()
+        context.state = State()
+        data = InternalData(
+            auth_info=AuthenticationInformation(
+                issuer="entity-id-of-issuer",
+                auth_class_ref="urn:oasis:names:tc:SAML:2.0:ac:classes:Password",
+            ),
+            requester="entity-id-of-service",
+            requester_name=[{"text": "name of service", "lang": "en"}],
+            subject_id="the-subject-identifier",
+            subject_type="urn:oasis:names:tc:SAML:2.0:nameid-format:persistent",
+            attributes={
+                "edupersontargetedid": ["an-edupersontargetedid-value"],
+                "displayname": ["SomeName SomeSurname"],
+                "givenname": ["SomeGivenName"],
+                "mail": ["someone@example.org"],
+                "name": ["SomeName"],
+                "surname": ["SomeSurname"],
+                "epsa": ["someone@example.org", "staff@example.org"],
+                "eppn": ["an-eppn-value@example.org"],
+            },
+        )
+
+        self.context = context
+        self.data = data
+        self.plugin = plugin
+
+    def test_should_capitalize(self):
+        new_context, new_data = self.plugin.process(self.context, self.data)
+        expected = [value.upper() for value in self.data.attributes["name"]]
+        self.assertEqual(new_data.attributes["name"], expected)
+
+    def test_should_not_capitalize(self):
+        self.plugin.capitalize_name = False
+        new_context, new_data = self.plugin.process(self.context, self.data)
+        expected = self.data.attributes["name"]
+        self.assertEqual(new_data.attributes["name"], expected)
 ```
 
 ### Example content of `data` param
