@@ -25,7 +25,6 @@ config:
 import logging
 
 import satosa
-import satosa.logging_util as lu
 from satosa.micro_services.base import ResponseMicroService
 
 from .helpers import ExtraLogger
