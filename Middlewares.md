@@ -54,3 +54,4 @@ _(TODO: write how each item can be built with a middleware)_
 - creation of logger instance that can bind/carry values
 - customization of error handling
 - handling of SAML unsolicited responses (to be investigated)
+- processing cookies (storing & retrieving data, signing, encrypting & verifying)
