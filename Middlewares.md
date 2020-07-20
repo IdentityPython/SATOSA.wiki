@@ -27,6 +27,8 @@ Middleware seem to be very useful in terms of decoupling network-facing componen
 
 The plan is to make middleware a first-class concept in SATOSA. The SATOSA configuration will change to provide a `middlewares` configuration option that will list the middleware that should run. Each item in the list will be a string that represents the dotted python path to the name of the executable object that should be loaded. All middleware should feature the same initialization interface; that interface should be
 
+_(TODO: add example configuration for `middlewares`)_
+
 ```python
 from typing import Any
 from typing import Callable
@@ -43,7 +45,7 @@ Users should then have the ability to enable, disable or swap out middleware as 
 
 ### Upcoming uses of middleware
 
-(TODO: write how each item can be built with a middleware)
+_(TODO: write how each item can be built with a middleware)_
 
 - extraction of trace-id from headers
 - generation of request-id
