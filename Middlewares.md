@@ -15,6 +15,8 @@ The presence of middleware in general is transparent to both the "server/gateway
 
 You can read about the WSGI in [PEP-3333](https://www.python.org/dev/peps/pep-3333/) where it is formally defined.
 
+_(TODO: add middleware "ring" diagram)_
+
 
 ## SATOSA and WSGI
 
