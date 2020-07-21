@@ -15,14 +15,14 @@ The presence of middleware in general is transparent to both the "server/gateway
 
 You can read about the WSGI in [PEP-3333](https://www.python.org/dev/peps/pep-3333/) where it is formally defined.
 
-_(TODO: add middleware "ring" diagram)_
-
 
 ## SATOSA and WSGI
 
 SATOSA is a web application that follows the application side of the WSGI interface; it is a WSGI application. In addition, it already defines and uses middleware to convert response content from an encoded format (ie, "UTF-8") to bytes, and since recently it features support for another middleware that duplicates specified cookies and handles the SameSite cookie attribute in order to solve the breakage that was by each browser vendor handling the SameSite cookie attribute differently, when the SameSite cookie attribute was introduced.
 
 Middleware seem to be very useful in terms of decoupling network-facing components. Providing services through middleware makes them from the application or framework perspective more like libraries, and the application or framework itself less monolithic. At the same time it allows users to choose which middleware-service they need, thus giving them the choice to enable, disable or even swap middleware.
+
+![wsgi-middleware](https://github.com/IdentityPython/SATOSA/raw/master/doc/images/middlewares.png)
 
 
 ## Upcoming changes
