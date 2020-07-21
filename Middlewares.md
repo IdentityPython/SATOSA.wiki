@@ -27,9 +27,16 @@ Middleware seem to be very useful in terms of decoupling network-facing componen
 
 ## Upcoming changes
 
-The plan is to make middleware a first-class concept in SATOSA. The SATOSA configuration will change to provide a `middlewares` configuration option that will list the middleware that should run. Each item in the list will be a string that represents the dotted python path to the name of the executable object that should be loaded. All middleware should feature the same initialization interface; that interface should be
+The plan is to make middleware a first-class concept in SATOSA. The SATOSA configuration will change to provide a `middlewares` configuration option that will list the middleware that should run. Each item in the list will be a string that represents the dotted python path to the name of the executable object that should be loaded. 
 
-_(TODO: add example configuration for `middlewares`)_
+```python
+middlewares = [
+    "cookies_samesite_compat.CookiesSameSiteCompatMiddleware",
+    "sunet.satosa.extensions.middleware.req_id_tracer.ReqIDTracerMiddleware",
+]
+```
+
+Middleware should feature a common initialization interface; that interface will look like
 
 ```python
 from typing import Any
@@ -41,13 +48,12 @@ def __init__(self, app: Callable, config: Mapping[str, Any]):
     ...
 ```
 
-that is, the `app` that will be called next, and SATOSA's configuration through which the middleware is responsible to look at the bits it needs and extract the needed information to be operational.
+that is, the middleware accepts the `app` that will be called next, and SATOSA's configuration through which the middleware is responsible to look at the bits it needs and extract the needed information to be operational.
 
 Users should then have the ability to enable, disable or swap out middleware as they like.
 
-### Upcoming uses of middleware
 
-_(TODO: write how each item can be built with a middleware)_
+### Upcoming uses of middleware
 
 - extraction of trace-id from headers
 - generation of request-id
